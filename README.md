@@ -15,19 +15,18 @@ A small KernelSU module that disables **Touch to Search** in Brave Browser by se
 
 1. Download the flashable ZIP from [Releases](https://github.com/kyoyacchi/brave-disable-touch-to-search/releases).
 2. Open **KernelSU Manager → Modules → Install from Storage** and select the ZIP.
-3. Reboot.
 
-The boot service waits for Brave's Preferences file to become available after the device is unlocked, then applies the change.
+The change is applied once, during installation. Nothing runs at boot. Open Brave at least once before installing, so that its Preferences file exists.
+
+If installation reports that the change was not applied, open Brave once, reboot, and use the module's **Action** button (or install the ZIP again).
 
 ## Temporary root
 
-Automatic boot-time execution requires KernelSU to be active during startup. If KernelSU is only activated manually through a temporary root exploit, the boot service will not run on a reboot where KernelSU is inactive.
+Installing the module while KernelSU is active is enough. The setting stays disabled after a reboot, even if KernelSU is no longer active.
 
-In that case, activate KernelSU with your usual method after reboot, open this module in KernelSU Manager, and use its **Action** button to apply the change manually.
+### Without the module
 
-### Permanent fix for temporary root users
-
-If you only have temporary root (or a Samsung device), you can apply the change by hand from a terminal app such as Termux (get it from F-Droid). Once the preference is set to `false`, it stays that way, so you do not need the module on every boot.
+With any root shell, you can apply the change by hand from a terminal app such as Termux (get it from F-Droid). Once the preference is set to `false`, it stays that way.
 
 1. Open Termux and get a root shell:
 
@@ -62,11 +61,9 @@ sed -i 's/"contextual_search_enabled":"true"/"contextual_search_enabled":"false"
 - Preserves the Preferences file's owner, group and permissions.
 - Does not modify the Brave APK or Android system files.
 
-The automatic boot script waits up to 30 minutes for the Preferences file. Open Brave once before applying the module if the file has not been created yet.
-
 ## Remove
 
-Disable or uninstall the module in KernelSU Manager. This stops future automatic runs; it does not revert the preference.
+Uninstalling the module in KernelSU Manager does not revert the preference.
 
 To restore the backup, force-stop Brave and copy the backup over the Preferences file. Then restore the file's original owner and permissions:
 

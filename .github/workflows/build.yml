@@ -20,7 +20,7 @@ jobs:
       - name: Package KernelSU module
         run: |
           ZIP="brave-disable-touch-to-search-${GITHUB_REF_NAME}.zip"
-          zip -j "$ZIP" module.prop apply.sh action.sh service.sh
+          zip -j "$ZIP" module.prop apply.sh action.sh customize.sh
           echo "ZIP_NAME=$ZIP" >> "$GITHUB_ENV"
 
       - uses: actions/upload-artifact@v4
